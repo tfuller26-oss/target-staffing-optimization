@@ -1,0 +1,21 @@
+December holiday surge
+
+Recommended action
+Pilot S058 for the modeled week. Schedule 140 checkout hours and 96 Drive Up hours. This includes 56 supplemental checkout hours and 12 supplemental Drive Up hours. The largest supplemental allocations are Sat (16h), Sun (16h), Tue (8h). Use the shift rows for S058 in data/shifts.csv to brief the scheduling lead.
+
+Expected outcomes
+Spend $3,936 on scheduled wages with $264 in headroom. Serve 2,972 of 3,814 forecast arrivals in their arrival half-hour (77.9%), including 79.4% at checkout and 74.3% at Drive Up. Versus the minimum-coverage schedule S001 under the same demand, spend $1,176 more and serve 922 additional guests in their arrival half-hour.
+
+Reasoning
+Serve the most same-block guests within the staffing limits. The plan uses 236 of 244 available paid hours and clears the 74% checkout and 74% Drive Up floors. The agent considered 4 feasible schedules and found 1 on the feasible frontier.
+
+Alternatives and trade-offs
+S058 has both the lowest wages and the highest combined service among the feasible options. S039 has the strongest Drive Up result (78.2%) at $4,134 and 77.2% combined service.
+
+Risks and follow-up
+The demand, rate targets, and budget are pilot assumptions. Monitor arrival counts, service rates by channel, paid hours and queue spillover daily. If either channel drops below its target on two consecutive days, review actual arrival timing and rerun the model before moving coverage. Confirm local hours, breaks and staffing availability before publishing the shift plan.
+
+Sources and assumptions
+Target Q3 2026 earnings: https://corporate.target.com/press/release/2026/11/target-corporation-reports-third-quarter-earnings
+Target holiday fact sheet: https://corporate.target.com/press/fact-sheet/2026/11/holiday-shopping-information
+Modeled lifts: +8% checkout, +15% Drive Up. Figures refer to a synthetic store pilot.

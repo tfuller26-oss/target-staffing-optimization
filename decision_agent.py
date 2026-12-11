@@ -142,6 +142,21 @@ class DecisionAgent:
         chosen = ranked.iloc[0]
         cheapest = ranked.sort_values(["payroll", "service_rate"], ascending=[True, False]).iloc[0]
         rapid = ranked.sort_values(["service_rate", "payroll"], ascending=[False, True]).iloc[0]
+        feasible = scores.loc[scores.feasible]
+        best_pickup = feasible.sort_values(["drive_up_rate", "payroll"], ascending=[False, True]).iloc[0]
+        if cheapest.name == rapid.name:
+            alternatives = (
+                f"{chosen.name} has both the lowest wages and the highest combined service "
+                f"among the feasible options. {best_pickup.name} has the strongest Drive Up "
+                f"result ({best_pickup.drive_up_rate:.1%}) at ${best_pickup.payroll:,.0f} "
+                f"and {best_pickup.service_rate:.1%} combined service."
+            )
+        else:
+            alternatives = (
+                f"The lowest-cost choice is {cheapest.name} at ${cheapest.payroll:,.0f} "
+                f"and {cheapest.service_rate:.1%} combined service. The highest-service choice "
+                f"is {rapid.name} at ${rapid.payroll:,.0f} and {rapid.service_rate:.1%} combined service."
+            )
         current = scores.loc["S001"]
         optional = self.shifts[(self.shifts.schedule == chosen.name) & (self.shifts.paid_hours == 4)]
         additions = optional.groupby("role").paid_hours.sum().reindex(ROLES, fill_value=0)
@@ -156,10 +171,10 @@ Expected outcomes
 Spend ${chosen.payroll:,.0f} on scheduled wages with ${scenario.budget - chosen.payroll:,.0f} in headroom. Serve {chosen.guests_served:,.0f} of {chosen.forecast_arrivals:,.0f} forecast arrivals in their arrival half-hour ({chosen.service_rate:.1%}), including {chosen.checkout_rate:.1%} at checkout and {chosen.drive_up_rate:.1%} at Drive Up. Versus the minimum-coverage schedule S001 under the same demand, spend ${chosen.payroll - current.payroll:,.0f} more and serve {chosen.guests_served - current.guests_served:,.0f} additional guests in their arrival half-hour.
 
 Reasoning
-{RULES[scenario.priority]} The plan uses {chosen.paid_hours:.0f} of {scenario.max_paid_hours:.0f} available paid hours and clears the {scenario.checkout_floor:.0%} checkout and {scenario.drive_up_floor:.0%} Drive Up floors. The agent considered {int(scores.feasible.sum())} feasible schedules and ranked {len(ranked)} efficient members of that set.
+{RULES[scenario.priority]} The plan uses {chosen.paid_hours:.0f} of {scenario.max_paid_hours:.0f} available paid hours and clears the {scenario.checkout_floor:.0%} checkout and {scenario.drive_up_floor:.0%} Drive Up floors. The agent considered {int(scores.feasible.sum())} feasible schedules and found {len(ranked)} on the feasible frontier.
 
 Alternatives and trade-offs
-The lowest-cost feasible choice is {cheapest.name} at ${cheapest.payroll:,.0f} and {cheapest.service_rate:.1%} service. The highest-service feasible choice is {rapid.name} at ${rapid.payroll:,.0f} and {rapid.service_rate:.1%}. The width of that range shows how much spending discretion remains under the current rules.
+{alternatives}
 
 Risks and follow-up
 The demand, rate targets, and budget are pilot assumptions. Monitor arrival counts, service rates by channel, paid hours and queue spillover daily. If either channel drops below its target on two consecutive days, review actual arrival timing and rerun the model before moving coverage. Confirm local hours, breaks and staffing availability before publishing the shift plan.

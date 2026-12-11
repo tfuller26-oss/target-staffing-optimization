@@ -109,7 +109,7 @@ def executive_summary(case, decision):
     ax.set_axis_off()
 
     def line(x, y, value, size=12, weight="normal", color=NAVY):
-        ax.text(x, y, value, transform=ax.transAxes, fontsize=size, fontweight=weight, color=color)
+        ax.text(x, y, value, transform=ax.transAxes, fontsize=size, fontweight=weight, color=color, parse_math=False)
 
     line(.065, .953, "TARGET STAFFING PILOT  /  DECEMBER 2026", 11, "bold", TEAL)
     line(.065, .905, f"Pilot schedule {choice.name}", 29, "bold")
